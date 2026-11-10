@@ -1,0 +1,881 @@
+@import "tailwindcss";
+
+:root {
+  color: #11110f;
+  background: #f7f5ef;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-synthesis: none;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    background: radial-gradient(circle at 12% 20%, #ffffff 0, transparent 35%), #f7f5ef;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    color: inherit;
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+.app {
+  min-height: 100dvh;
+  animation: page-in 0.3s ease both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0.45;
+  }
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 26px);
+  background: rgba(248, 247, 242, 0.94);
+  border-bottom: 1px solid #161614;
+  backdrop-filter: blur(14px);
+}
+
+.wordmark {
+  display: block;
+  width: 100%;
+  padding: 30px 24px 22px;
+  border: 0;
+  background: transparent;
+  font:
+    400 51px/1 "Instrument Serif",
+    serif;
+  letter-spacing: -1px;
+}
+
+.site-header nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #161614;
+}
+
+.site-header nav button {
+  min-height: 63px;
+  padding: 12px 8px;
+  border: 0;
+  border-right: 1px solid #9a9993;
+  background: transparent;
+  font-size: 16px;
+}
+
+.site-header nav button:last-child {
+  border-right: 0;
+}
+
+.site-header nav button.active {
+  background: #efede6;
+  font-weight: 600;
+}
+
+.page {
+  width: min(100% - 32px, 1180px);
+  margin: 0 auto;
+  padding: 28px 0 58px;
+}
+
+.primary-button,
+.form-actions > button,
+.detail-actions > button,
+.remove-modal > div:last-child > button {
+  min-height: 54px;
+  border: 1px solid #11110f;
+  border-radius: 8px;
+  background: #11110f;
+  color: #fff;
+  padding: 12px 24px;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    transform 0.18s;
+}
+
+.primary-button:hover {
+  background: #2d2c28;
+}
+
+.primary-button:active,
+button:active {
+  transform: translateY(1px);
+}
+
+.welcome-screen {
+  width: min(100% - 32px, 680px);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(clamp(48px, 8vh, 90px) + env(safe-area-inset-top, 0px) + 26px) 0 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  text-align: center;
+}
+
+.welcome-title,
+.welcome-tagline,
+.welcome-copy {
+  border: 1px solid #171715;
+  border-radius: 12px;
+}
+
+.welcome-title {
+  padding: 25px 10px;
+  font:
+    400 clamp(48px, 11vw, 76px)/0.95 "Instrument Serif",
+    serif;
+  letter-spacing: 2px;
+}
+
+.welcome-tagline {
+  margin: 18px 0 0;
+  padding: 17px;
+  font-size: 18px;
+}
+
+.welcome-bottle {
+  height: 360px;
+  display: grid;
+  place-items: center;
+}
+
+.welcome-bottle .bottle-art {
+  width: 220px;
+  height: 270px;
+}
+
+.welcome-copy {
+  margin: 0 0 22px;
+  padding: 23px clamp(18px, 7vw, 48px);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.welcome-screen .primary-button {
+  font-size: 19px;
+}
+
+.text-link,
+.secondary-add {
+  align-self: center;
+  margin-top: 26px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  padding: 0 0 2px;
+  font-size: 16px;
+}
+
+.bottle-art {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #11110f;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.bottle-art .dark-cap {
+  fill: #11110f;
+}
+
+.bottle-art text {
+  fill: #11110f;
+  stroke: none;
+  font:
+    600 10px "DM Sans",
+    sans-serif;
+  letter-spacing: 1px;
+}
+
+.bottle-art .tiny {
+  font-size: 6px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.bottle-art .monogram {
+  font:
+    400 24px "Instrument Serif",
+    serif;
+}
+
+.add-wide {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  font:
+    400 25px "Instrument Serif",
+    serif;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.fragrance-card {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 20px;
+  padding: 18px;
+  border: 1px solid #141412;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.card-art {
+  min-height: 210px;
+  padding: 12px;
+  border: 1px solid #aaa9a3;
+  border-radius: 8px;
+  background: #faf9f5;
+}
+
+.card-copy {
+  padding: 8px 0 0;
+}
+
+.card-copy h2 {
+  margin: 0;
+  font:
+    400 34px/1.05 "Instrument Serif",
+    serif;
+}
+
+.brand {
+  margin: 12px 0;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.notes {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.card-rule {
+  width: 100%;
+  margin-top: 38px;
+  border-top: 1px solid #888680;
+}
+
+.card-actions {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.card-actions button {
+  min-height: 50px;
+  border: 1px solid #11110f;
+  border-radius: 7px;
+  background: transparent;
+  font-size: 15px;
+}
+
+.card-actions button:hover,
+.back-button:hover,
+.back-to-collection:hover {
+  background: #edebe5;
+}
+
+.secondary-add {
+  display: block;
+  margin: 38px auto 0;
+}
+
+.empty-state {
+  display: flex;
+  min-height: 500px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #161614;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.empty-state .bottle-art {
+  width: 130px;
+  height: 165px;
+}
+
+.empty-state h1 {
+  margin: 10px 0 4px;
+  font:
+    400 40px "Instrument Serif",
+    serif;
+}
+
+.empty-state p {
+  margin: 0 0 22px;
+  color: #6e6b64;
+}
+
+.form-page {
+  width: min(100% - 32px, 760px);
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 4px 0 40px;
+}
+
+.stepper > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stepper span {
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #11110f;
+  border-radius: 50%;
+  background: #f7f5ef;
+  font-size: 17px;
+}
+
+.stepper .complete span {
+  background: #11110f;
+  color: #fff;
+}
+
+.stepper p {
+  margin: 9px 0 0;
+  font-size: 15px;
+}
+
+.stepper i {
+  position: absolute;
+  z-index: 1;
+  top: 23px;
+  left: 50%;
+  width: 100%;
+  border-top: 1px solid #11110f;
+}
+
+.field {
+  display: block;
+  margin-bottom: 19px;
+}
+
+.field > span {
+  display: block;
+  margin: 0 0 7px;
+  font-size: 16px;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  border: 1px solid #11110f;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.45);
+  outline: 0;
+  padding: 15px 17px;
+  font-size: 16px;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  box-shadow: 0 0 0 2px #11110f20;
+}
+
+.field textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.field .field-error {
+  margin: 7px 0 0;
+  color: #8a1f1f;
+  font-size: 13px;
+}
+
+.field input[aria-invalid="true"] {
+  border-width: 2px;
+  border-color: #8a1f1f;
+}
+
+.field select {
+  appearance: auto;
+}
+
+.form-actions,
+.detail-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.form-actions > button:first-child,
+.detail-actions > button:first-child,
+.remove-modal > div:last-child > button:first-child {
+  background: transparent;
+  color: #11110f;
+}
+
+.step-intro {
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.step-intro > p {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.step-intro h1 {
+  margin: 5px 0 8px;
+  font:
+    400 45px/1 "Instrument Serif",
+    serif;
+}
+
+.step-intro span {
+  color: #65635d;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.accord-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.accord-options button {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid #11110f;
+  border-radius: 8px;
+  background: transparent;
+  padding: 14px 18px;
+  text-align: left;
+  font:
+    400 23px "Instrument Serif",
+    serif;
+}
+
+.accord-options button > span {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #11110f;
+  border-radius: 50%;
+}
+
+.accord-options button.selected {
+  background: #11110f;
+  color: #fff;
+}
+
+.accord-options button.selected > span {
+  border-color: #fff;
+}
+
+.review-card {
+  padding: 22px;
+  border: 1px solid #11110f;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.review-art {
+  width: 160px;
+  height: 190px;
+  margin: auto;
+}
+
+.review-card h2 {
+  margin: 4px 0 0;
+  font:
+    400 38px "Instrument Serif",
+    serif;
+}
+
+.review-card dl,
+.detail-information dl {
+  margin: 22px 0 0;
+  text-align: left;
+}
+
+.review-card dl div,
+.detail-information dl div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  padding: 13px 0;
+  border-top: 1px solid #c7c4bc;
+}
+
+dl dt,
+dl dd {
+  margin: 0;
+}
+
+dl dt {
+  color: #65635d;
+}
+
+.back-button,
+.back-to-collection {
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #11110f;
+  border-radius: 7px;
+  background: transparent;
+  padding: 10px 20px;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  gap: 36px;
+  margin-top: 24px;
+}
+
+.detail-art {
+  min-height: 600px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #11110f;
+  border-radius: 8px;
+  background: #faf9f5;
+}
+
+.detail-art .bottle-art {
+  width: min(80%, 430px);
+  height: min(80%, 520px);
+}
+
+.detail-information {
+  align-self: center;
+}
+
+.detail-kicker {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.detail-information h1 {
+  margin: 5px 0 0;
+  font:
+    400 clamp(44px, 6vw, 72px)/1 "Instrument Serif",
+    serif;
+}
+
+.detail-brand {
+  margin: 8px 0 28px;
+  font-size: 19px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(17, 17, 15, 0.56);
+  backdrop-filter: blur(3px);
+}
+
+.remove-modal {
+  width: min(100%, 520px);
+  padding: 42px 34px 34px;
+  border-radius: 14px;
+  background: #faf9f5;
+  text-align: center;
+  box-shadow: 0 24px 80px #0004;
+  animation: modal-in 0.22s ease both;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+.warning-mark {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  border: 1px solid #11110f;
+  border-radius: 50%;
+  font:
+    400 34px "Instrument Serif",
+    serif;
+}
+
+.remove-modal h2 {
+  margin: 0;
+  font:
+    400 40px "Instrument Serif",
+    serif;
+}
+
+.remove-modal p {
+  margin: 12px auto 28px;
+  max-width: 370px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.remove-modal > div:last-child {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.help-page {
+  width: min(100% - 32px, 850px);
+}
+
+.help-page > h1 {
+  margin: 0 0 16px;
+  font:
+    400 56px "Instrument Serif",
+    serif;
+}
+
+.help-summary,
+.instructions,
+.support {
+  margin-bottom: 16px;
+  border: 1px solid #11110f;
+  border-radius: 10px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.help-summary {
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.instructions h2,
+.support h2 {
+  margin: 0 0 19px;
+  font:
+    400 28px "Instrument Serif",
+    serif;
+}
+
+.instruction {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  align-items: start;
+  gap: 18px;
+  margin: 18px 0;
+}
+
+.instruction > span {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #11110f;
+  border-radius: 50%;
+  font:
+    400 24px "Instrument Serif",
+    serif;
+}
+
+.instruction p {
+  margin: 3px 0 0;
+  line-height: 1.45;
+}
+
+.instruction strong {
+  display: block;
+}
+
+.support p {
+  margin: -10px 0 14px;
+}
+
+.support a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.back-to-collection {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (max-width: 800px) {
+  .wordmark {
+    padding: 24px 16px 18px;
+    font-size: 43px;
+  }
+
+  .site-header nav button {
+    min-height: 55px;
+    font-size: 14px;
+  }
+
+  .collection-grid,
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-art {
+    min-height: 430px;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    width: min(100% - 24px, 1180px);
+    padding-top: 20px;
+  }
+
+  .welcome-screen {
+    width: min(100% - 30px, 680px);
+    justify-content: flex-start;
+    padding-top: calc(60px + env(safe-area-inset-top, 0px));
+  }
+
+  .welcome-title {
+    padding: 22px 6px;
+    font-size: clamp(42px, 14vw, 64px);
+  }
+
+  .welcome-tagline {
+    font-size: 16px;
+  }
+
+  .welcome-bottle {
+    height: 300px;
+  }
+
+  .welcome-bottle .bottle-art {
+    width: 180px;
+    height: 230px;
+  }
+
+  .fragrance-card {
+    grid-template-columns: 42% 1fr;
+    gap: 13px;
+    padding: 12px;
+  }
+
+  .card-art {
+    min-height: 175px;
+    padding: 5px;
+  }
+
+  .card-copy h2 {
+    font-size: 27px;
+  }
+
+  .brand {
+    font-size: 10px;
+  }
+
+  .notes {
+    font-size: 13px;
+  }
+
+  .card-rule {
+    margin-top: 25px;
+  }
+
+  .stepper {
+    margin-bottom: 30px;
+  }
+
+  .stepper span {
+    width: 39px;
+    height: 39px;
+  }
+
+  .stepper i {
+    top: 19px;
+  }
+
+  .stepper p {
+    font-size: 12px;
+  }
+
+  .accord-options {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-art {
+    min-height: 390px;
+  }
+
+  .review-card dl div,
+  .detail-information dl div {
+    grid-template-columns: 95px 1fr;
+  }
+
+  .help-summary,
+  .instructions,
+  .support {
+    padding: 18px;
+  }
+
+  .instruction {
+    grid-template-columns: 46px 1fr;
+    gap: 12px;
+  }
+
+  .instruction > span {
+    width: 43px;
+    height: 43px;
+  }
+}
