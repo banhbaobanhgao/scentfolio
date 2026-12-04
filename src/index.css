@@ -66,7 +66,7 @@
 
 .site-header nav {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   border-top: 1px solid #161614;
 }
 
@@ -221,6 +221,11 @@ button:active {
     serif;
 }
 
+.bottle-art .brand-label {
+  font-size: 9px;
+  letter-spacing: 0.7px;
+}
+
 .add-wide {
   width: 100%;
   display: flex;
@@ -233,13 +238,254 @@ button:active {
     serif;
 }
 
+.sample-loader {
+  width: 100%;
+  min-height: 48px;
+  margin: -10px 0 24px;
+  border: 1px solid #11110f;
+  border-radius: 8px;
+  background: transparent;
+  padding: 10px 18px;
+}
+
+.sample-loader:hover {
+  background: #edebe5;
+}
+
 .collection-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 
+.collection-tools {
+  margin-bottom: 24px;
+  border: 1px solid #141412;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.28);
+  padding: 20px;
+}
+
+.search-control > span,
+.sort-control > span {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.search-control > div {
+  position: relative;
+}
+
+.search-control input,
+.sort-control select {
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid #11110f;
+  border-radius: 7px;
+  background: #faf9f5;
+  padding: 12px 90px 12px 15px;
+  outline: 0;
+}
+
+.search-control input:focus,
+.sort-control select:focus {
+  box-shadow: 0 0 0 2px #11110f20;
+}
+
+.search-control button {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  padding: 1px;
+  transform: translateY(-50%);
+}
+
+.tool-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.5fr) minmax(240px, 1fr);
+  align-items: end;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.filter-toggle,
+.filter-actions > button,
+.no-results > button,
+.discover-state > button {
+  min-height: 50px;
+  border: 1px solid #11110f;
+  border-radius: 7px;
+  background: transparent;
+  padding: 10px 18px;
+}
+
+.sort-control select {
+  padding-right: 12px;
+}
+
+.filter-panel {
+  max-height: min(520px, 65vh);
+  overflow-y: auto;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #aaa9a3;
+}
+
+.filter-category {
+  border-bottom: 1px solid #c7c4bc;
+}
+
+.filter-category:first-child {
+  border-top: 1px solid #c7c4bc;
+}
+
+.filter-category summary {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 4px;
+  cursor: pointer;
+  font:
+    400 21px "Instrument Serif",
+    serif;
+  list-style-position: inside;
+  text-transform: capitalize;
+}
+
+.filter-category summary > span:last-child {
+  margin-left: auto;
+  font:
+    400 12px "Helvetica Neue",
+    Arial,
+    sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.filter-category fieldset {
+  padding: 2px 8px 14px;
+}
+
+.filter-panel fieldset,
+.preference-panel fieldset {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.filter-panel legend,
+.preference-panel legend {
+  margin-bottom: 11px;
+  font:
+    400 23px "Instrument Serif",
+    serif;
+  text-transform: capitalize;
+}
+
+.filter-panel fieldset > label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.filter-panel input {
+  width: 17px;
+  height: 17px;
+  accent-color: #11110f;
+}
+
+.filter-actions {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+  border-top: 1px solid #11110f;
+  background: #f7f5ef;
+  padding: 14px 0 2px;
+}
+
+.filter-actions > .primary-button,
+.filter-actions > .primary-button:hover,
+.filter-actions > .primary-button:active,
+.filter-actions > .primary-button:focus,
+.filter-actions > .primary-button:focus-visible {
+  border-color: #11110f;
+  background: #11110f;
+  color: #fff;
+}
+
+.filter-actions > .primary-button:hover,
+.filter-actions > .primary-button:focus-visible {
+  background: #2d2c28;
+}
+
+.filter-actions > .primary-button:focus-visible {
+  outline: 2px solid #11110f;
+  outline-offset: 2px;
+}
+
+.filter-actions > .primary-button:disabled {
+  border-color: #55534e;
+  background: #55534e;
+  color: #fff;
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+
+.result-count {
+  margin: 16px 0 0;
+  color: #5f5d57;
+  font-size: 14px;
+}
+
+.no-results {
+  padding: 64px 24px;
+  border: 1px solid #11110f;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.no-results h2,
+.discover-state h2,
+.results-heading h2 {
+  margin: 0 0 8px;
+  font:
+    400 36px "Instrument Serif",
+    serif;
+}
+
+.no-results p,
+.discover-state p,
+.results-heading p {
+  margin: 0 auto 22px;
+  color: #65635d;
+  line-height: 1.5;
+}
+
 .fragrance-card {
+  position: relative;
   display: grid;
   grid-template-columns: 180px 1fr;
   gap: 20px;
@@ -247,6 +493,26 @@ button:active {
   border: 1px solid #141412;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.28);
+}
+
+.fragrance-card.featured-card {
+  border-width: 2px;
+  box-shadow: inset 0 0 0 4px #f7f5ef;
+}
+
+.best-match {
+  position: absolute;
+  top: -13px;
+  right: 18px;
+  margin: 0;
+  border: 1px solid #11110f;
+  border-radius: 999px;
+  background: #11110f;
+  color: #fff;
+  padding: 5px 12px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 .card-art {
@@ -277,6 +543,10 @@ button:active {
 
 .notes {
   margin: 0;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
   font-size: 16px;
   line-height: 1.45;
 }
@@ -287,11 +557,31 @@ button:active {
   border-top: 1px solid #888680;
 }
 
+.match-details {
+  margin-top: 16px;
+}
+
+.match-details p {
+  margin: 3px 0;
+  color: #65635d;
+  font-size: 13px;
+}
+
+.match-details strong {
+  display: block;
+  margin-top: 9px;
+  font-size: 15px;
+}
+
 .card-actions {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
+}
+
+.card-actions > button:only-child {
+  grid-column: 1 / -1;
 }
 
 .card-actions button {
@@ -434,8 +724,66 @@ button:active {
   border-color: #8a1f1f;
 }
 
+.inline-error {
+  margin-top: 18px;
+  border: 1px solid #8a1f1f;
+  border-radius: 7px;
+  padding: 14px;
+}
+
+.inline-error p {
+  margin: 0 0 8px;
+}
+
+.inline-error button {
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  padding: 0 0 2px;
+}
+
 .field select {
   appearance: auto;
+}
+
+.multi-choice-field {
+  min-width: 0;
+  margin: 0 0 19px;
+  border: 0;
+  padding: 0;
+}
+
+.multi-choice-field legend {
+  margin-bottom: 7px;
+  font-size: 16px;
+}
+
+.multi-choice-field > div {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+.multi-choice-field label {
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #11110f;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.45);
+  padding: 10px 14px;
+}
+
+.multi-choice-field input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  accent-color: #11110f;
+}
+
+.multi-choice-field label:focus-within {
+  box-shadow: 0 0 0 2px #11110f20;
 }
 
 .form-actions,
@@ -446,11 +794,33 @@ button:active {
   margin-top: 28px;
 }
 
+.detail-actions {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .form-actions > button:first-child,
-.detail-actions > button:first-child,
 .remove-modal > div:last-child > button:first-child {
   background: transparent;
   color: #11110f;
+}
+
+.detail-actions > .primary-button {
+  background: #11110f;
+  color: #fff;
+}
+
+.detail-actions > button:not(.primary-button) {
+  background: transparent;
+  color: #11110f;
+}
+
+.detail-actions > .remove-action {
+  border-color: #6e1f1f;
+  color: #6e1f1f;
+}
+
+.edit-intro {
+  margin-bottom: 24px;
 }
 
 .step-intro {
@@ -614,6 +984,96 @@ dl dt {
   font-size: 19px;
 }
 
+.discover-page {
+  width: min(100% - 32px, 980px);
+}
+
+.discover-intro {
+  margin: 8px 0 28px;
+  text-align: center;
+}
+
+.discover-intro > p {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.discover-intro h1 {
+  margin: 5px 0 7px;
+  font:
+    400 clamp(48px, 8vw, 70px)/1 "Instrument Serif",
+    serif;
+}
+
+.discover-intro span {
+  color: #65635d;
+  font-size: 18px;
+}
+
+.preference-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  border: 1px solid #11110f;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.28);
+  padding: 24px;
+}
+
+.preference-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.preference-options button {
+  min-height: 46px;
+  border: 1px solid #11110f;
+  border-radius: 7px;
+  background: transparent;
+}
+
+.preference-options button.selected {
+  background: #11110f;
+  color: #fff;
+}
+
+.preference-panel > .primary-button {
+  grid-column: 1 / -1;
+}
+
+.recommendations {
+  margin-top: 24px;
+}
+
+.discover-state {
+  min-height: 220px;
+  display: grid;
+  place-content: center;
+  border: 1px solid #11110f;
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+}
+
+.discover-state p {
+  max-width: 510px;
+}
+
+.discover-state > button {
+  justify-self: center;
+}
+
+.results-heading {
+  margin: 0 0 24px;
+  text-align: center;
+}
+
+.results-heading p {
+  margin-bottom: 0;
+}
+
 .modal-backdrop {
   position: fixed;
   z-index: 50;
@@ -688,7 +1148,8 @@ dl dt {
 
 .help-summary,
 .instructions,
-.support {
+.support,
+.sample-reset {
   margin-bottom: 16px;
   border: 1px solid #11110f;
   border-radius: 10px;
@@ -702,7 +1163,8 @@ dl dt {
 }
 
 .instructions h2,
-.support h2 {
+.support h2,
+.sample-reset h2 {
   margin: 0 0 19px;
   font:
     400 28px "Instrument Serif",
@@ -740,6 +1202,26 @@ dl dt {
 
 .support p {
   margin: -10px 0 14px;
+}
+
+.sample-reset p {
+  margin: -10px 0 18px;
+  line-height: 1.5;
+}
+
+.reset-samples-button {
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid #11110f;
+  border-radius: 7px;
+  background: #11110f;
+  color: #fff;
+  padding: 10px 20px;
+}
+
+.reset-samples-button:hover,
+.reset-samples-button:focus-visible {
+  background: #2d2c28;
 }
 
 .support a {
@@ -795,6 +1277,51 @@ dl dt {
 
   .welcome-tagline {
     font-size: 16px;
+  }
+
+  .site-header nav button {
+    min-height: 52px;
+    padding: 10px 4px;
+    font-size: 12px;
+  }
+
+  .collection-tools {
+    padding: 14px;
+  }
+
+  .tool-row,
+  .preference-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-panel {
+    gap: 14px;
+  }
+
+  .filter-actions,
+  .preference-panel > .primary-button {
+    grid-column: 1;
+  }
+
+  .detail-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .multi-choice-field > div {
+    grid-template-columns: 1fr;
+  }
+
+  .preference-panel {
+    gap: 20px;
+    padding: 18px;
+  }
+
+  .discover-intro h1 {
+    font-size: 48px;
+  }
+
+  .remove-modal > div:last-child {
+    grid-template-columns: 1fr;
   }
 
   .welcome-bottle {
@@ -865,7 +1392,8 @@ dl dt {
 
   .help-summary,
   .instructions,
-  .support {
+  .support,
+  .sample-reset {
     padding: 18px;
   }
 
